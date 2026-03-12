@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Vocabulary Flashcard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#5f7cff,#7a4ca5);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:20px;
+width:420px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+font-size:36px;
+margin-bottom:20px;
+}
+
+button{
+border:none;
+padding:12px 24px;
+margin:8px;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+}
+
+.know{background:#4CAF50;color:white;}
+.dont{background:#f44336;color:white;}
+.back{background:#607D8B;color:white;}
+
+.info{
+margin-top:15px;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1 id="word"></h1>
+
+<button class="know" onclick="know()">รู้</button>
+<button class="dont" onclick="dont()">ไม่รู้</button>
+<button class="back" onclick="back()">ย้อนกลับ</button>
+
+<div class="info">
+<p id="count"></p>
+<p id="score"></p>
+</div>
+
+</div>
+
+<script>
+
+let words = [
+
+"Access","Appreciate","Attachment","Commercial","Contact",
+"Convenient","Correspondence","Deal with","Dialing tone",
+"Distribute","Engaged","Extension number","Face to face",
+"Figure out","Formality","Get through","Inexpensiveness",
+"Initial","Instant message","Local area","Make an appointment",
+"Off-peak call","Ordinary mail","Overspend","Productivity",
+"Professionally","Put someone through","Recipient",
+"Recognition","Retention","Reverse charge call","Salutation",
+"Signature","Transmit",
+
+"Animation","Audience","Basically","Behave","Body language",
+"Briefly","Collapse","Concern with","Considerable",
+"Conversational","Convey","Dramatically","Elaborate",
+"Engage","Etiquette","Expert","Grasp","Maintain",
+"Memorize","Plummet","Regardless","Signal","Signpost",
+"Stabilize","Surround","Thought-provoking","Understandable",
+"Undulated","Unique","Variety","Visual aid"
+
+];
+
+let shuffled = words.sort(()=>Math.random()-0.5);
+
+let i = 0;
+let knowScore = 0;
+let dontScore = 0;
+
+function show(){
+document.getElementById("word").innerText = shuffled[i];
+document.getElementById("count").innerText = "ข้อ "+(i+1)+" / "+shuffled.length;
+document.getElementById("score").innerText = 
+"รู้: "+knowScore+" | ไม่รู้: "+dontScore;
+}
+
+function know(){
+knowScore++;
+next();
+}
+
+function dont(){
+dontScore++;
+next();
+}
+
+function next(){
+if(i < shuffled.length-1){
+i++;
+show();
+}else{
+alert("จบเกม!\nรู้: "+knowScore+"\nไม่รู้: "+dontScore);
+}
+}
+
+function back(){
+if(i>0){
+i--;
+show();
+}
+}
+
+show();
+
+</script>
+
+</body>
+</html>
